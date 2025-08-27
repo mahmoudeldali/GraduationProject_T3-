@@ -1,0 +1,34 @@
+﻿@model IEnumerable<GraduationProject_T3.DAL.Entities.Course>
+@{
+    ViewData["Title"] = "Courses";
+}
+ <
+h2>Courses</h2>
+<form method="get" class="mb-3">
+    <div class="input-group">
+        <input class="form-control" name="search" placeholder="Search by name/
+category" />
+        <button class="btn btn-primary" type="submit">Search</button>
+        <a class="btn btn-secondary" asp-action="Create">Create</a>
+    </div>
+</form>
+<table class="table table-striped">
+    <thead>
+        <tr><th>Name</th><th>Category</th><th>Instructor</th><th></th></tr></
+        thead>
+    <tbody>
+@foreach (var c in Model)
+{
+            <tr>
+                <td>@c.Name</td>
+                <td>@c.Category</td>
+                <td>@c.Instructor?.Name</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@c.Id" class="btn btn-sm
+    btn-warning">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@c.Id" class="btn btnsm btn-danger" onclick="return confirm('Delete?')">Delete</a>
+                </td>
+            </tr>
+}
+    </tbody>
+</table>
